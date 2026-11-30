@@ -284,16 +284,16 @@ class Box:
         return Box(self.w * k, self.asc * k, self.desc * k, out)
 
 
-def hbox(boxes: List[Box]) -> Box:
+def hbox(boxes: List[Box], gap: float = 0.0) -> Box:
     x = 0.0
     asc = desc = 0.0
     ops = []
     for b in boxes:
         ops.append(("b", b, x, 0.0))
-        x += b.w
+        x += b.w + gap
         asc = max(asc, b.asc)
         desc = max(desc, b.desc)
-    return Box(x, asc, desc, ops)
+    return Box(x - gap if boxes else 0.0, asc, desc, ops)
 
 
 def vbox_center(boxes: List[Box], gap: float = 0.05) -> Box:
@@ -362,34 +362,33 @@ def stroke_line(p0, p1, w0, w1, segs=0, jitter=0.018):
     return box
 
 
-def stroke_integral(size=1.0, double=False, o=False, count=None):
-    """手写积分号：上端一个弯勾，一笔甩下来到底部翘尾"""
+def stroke_integral(size=1.0, o=False):
+    """手写积分号：上端一个弯勾，一笔甩下来到底部翘尾
+
+    只画**一个** ∫。∬ / ∭ 不在这里拼，改由 bigop 分支把 N 个
+    完全相同的 ∫ 并排（每个都是同一个 Box，形状一模一样）。
+    """
     h = 1.12 * size
-    wid = 0.30 * size
     ops = []
-    n_parts = count if count else (2 if double else 1)
-    # 宽度要按真正画出的笔画范围算：最后一个积分号偏到 (n-1)*wid*0.95，
-    # 再加它本身的 ≈0.34。之前只按 double 算，∭ 的第三个就跑到盒子外了。
-    span = 0.36 * size + (n_parts - 1) * wid * 0.95
-    for k in range(n_parts):
-        dx = k * wid * 0.95
-        pts = [
-            (0.16 + dx, -h * 0.97),
-            (0.04 + dx, -h * 0.70),
-            (0.00 + dx, -h * 0.15),
-            (0.10 + dx, h * 0.55),
-            (0.20 + dx, h * 0.90),
-            (0.26 + dx, h * 0.97),
-        ]
-        # 上端往右勾
-        pts[0] = (0.20 + dx, -h * 1.00)
-        pts.insert(0, (0.34 + dx, -h * 0.90))
-        thick = 0.075 * size
-        for i in range(len(pts) - 1):
-            p0, p1 = pts[i], pts[i + 1]
-            t = i / (len(pts) - 1)
-            w = thick * (0.45 + 1.1 * math.sin(math.pi * (0.12 + 0.8 * t)))
-            ops.append(stroke_line(p0, p1, w, w, jitter=0.010))
+    span = 0.36 * size
+    dx = 0.0
+    pts = [
+        (0.16 + dx, -h * 0.97),
+        (0.04 + dx, -h * 0.70),
+        (0.00 + dx, -h * 0.15),
+        (0.10 + dx, h * 0.55),
+        (0.20 + dx, h * 0.90),
+        (0.26 + dx, h * 0.97),
+    ]
+    # 上端往右勾
+    pts[0] = (0.20 + dx, -h * 1.00)
+    pts.insert(0, (0.34 + dx, -h * 0.90))
+    thick = 0.075 * size
+    for i in range(len(pts) - 1):
+        p0, p1 = pts[i], pts[i + 1]
+        t = i / (len(pts) - 1)
+        w = thick * (0.45 + 1.1 * math.sin(math.pi * (0.12 + 0.8 * t)))
+        ops.append(stroke_line(p0, p1, w, w, jitter=0.010))
     if o:
         # 积分号中间一个小圆（闭合积分）
         cx, cy, r = 0.16 * size, 0.06 * size, 0.135 * size
@@ -502,10 +501,20 @@ SYMBOL = {
     "partial": "∂", "nabla": "∇", "prime2": "″",
     "triangle": "△", "square": "□", "neg": "¬", "land": "∧", "lor": "∨",
     "pm ": "±", "hbar": "ℏ", "ell": "ℓ", "Re": "ℜ", "Im": "ℑ",
+    # ---- 补漏：这批在四支手写字体里都没有字形，会走 seguisym 兜底。
+    # 有总比静默消失强；想要手写风得换字体或手绘笔画。
+    "setminus": "∖", "smallsetminus": "∖",
+    "varnothing": "∅",
+    "Leftrightarrow": "⇔",
+    "cong": "≅",
+    "mapsto": "↦",
+    "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈", "rceil": "⌉",
+    # 这两个云烟/李国夫/义启里有字形，能走手写体
+    "uparrow": "↑", "downarrow": "↓",
 }
 
 BIGOP = {
-    "sum": "∑", "prod": "∏", "int": "∫", "iint": "∬", "iiint": "∭",
+    "sum": "∑", "prod": "∏", "int": "\u222b", "iint": "\u222b\u222b", "iiint": "\u222b\u222b\u222b",
     "oint": "∮",
     "bigcup": "⋃", "bigcap": "⋂", "coprod": "∐",
 }
@@ -637,6 +646,23 @@ class Parser:
         self.i += 1
         return tok
 
+    def _delim_char(self, kind, val, default):
+        r"""\left / \right 后面的东西转成单个字符。
+        以前直接把 v 当字符用，\left\lfloor 会拿到 'lfloor' 六个字母，
+        后面 ord(ch) 当场 TypeError 崩掉。"""
+        if kind == "ch":
+            return val if val else default
+        if kind == "cmd":
+            if val in ("{", "}", "|"):
+                return val
+            if val == ".":
+                return ""          # \left. 表示不画
+            mapped = SYMBOL.get(val) or GREEK.get(val) or BIGOP.get(val)
+            if mapped:
+                return mapped
+            return default
+        return default
+
     def parse_seq(self, stop=("}", "&")) -> list:
         nodes = []
         while True:
@@ -737,13 +763,13 @@ class Parser:
             return ("group", self.parse_arg())
         if name == "left":
             k, v = self.next()
-            open_ch = v if k in ("ch", "cmd") else "("
+            open_ch = self._delim_char(k, v, "(")
             nodes = self.parse_seq()
             close_ch = ""
             if self.peek()[0] == "cmd" and self.peek()[1] == "right":
                 self.next()
                 k2, v2 = self.next()
-                close_ch = v2 if k2 in ("ch", "cmd") else ")"
+                close_ch = self._delim_char(k2, v2, ")")
             return ("delim", open_ch, nodes, close_ch)
         if name in ("begin", "end"):
             self.parse_arg()
@@ -789,7 +815,6 @@ def layout_node(n, size=1.0) -> Box:
     if kind == "textgroup":
         b = layout(n[1], size)
         return b
-
     if kind == "text":
         # 函数名（sin/lim/...）：正体，略窄；连写不摊开
         s = n[1]
@@ -848,10 +873,13 @@ def layout_node(n, size=1.0) -> Box:
 
     if kind == "bigop":
         ch = n[1]
-        # ∬ / ∭ 在四套手写体里都是空字形（cmap 有、笔画没），
-        # 用字体拼会得到两个隔着大空白的 ∫，所以直接走手绘笔画。
-        if ch in "∬∭":
-            return stroke_integral(size, count=2 if ch == "∬" else 3)
+        # ∬ / ∭ 映射成 "∫∫" / "∫∫∫"（多个 U+222B）：
+        # 走字体，一个个取 ∫ 的字形并排，跟单个 ∫ 长得一模一样。
+        # 字体里 ∫ 的字形只有 0.23em 宽，盒子却有 1.45em（大量留白），
+        # 直接并排会拉得很开 → 用负 gap 把留白吃回去，让两笔靠在一起。
+        if len(ch) > 1 and set(ch) == {"∫"}:
+            one = visual_box("∫", size * 1.45)
+            return hbox([one] * len(ch), gap=-1.15 * size)
         if HAND_STROKES:
             if ch in "∫∮":
                 return stroke_integral(size, o=(ch == "∮"))
@@ -883,7 +911,8 @@ def layout_node(n, size=1.0) -> Box:
         base, subs, sups = n[1], n[2], n[3]
         b = layout_node(base, size)
         big = base[0] in ("bigop", "limop")
-        integral = big and base[1] in "∫∬∭∮"
+        # integral 现在可能是 "∫" / "∫∫" / "∫∫∫"，统一按"含 ∫"判断
+        integral = big and "∫" in base[1]
         sub_s = size * SCRIPT
         sup_s = size * SCRIPT
         sup_b = layout(sups[0], sup_s) if sups else None
@@ -905,7 +934,15 @@ def layout_node(n, size=1.0) -> Box:
         w = b.w
         asc, desc = b.asc, b.desc
         ops = [("b", b, 0, 0)]
-        dx0 = b.w - 0.05 * size
+        # 积分上下限的位置：单个 ∫ / ∮ 挂在自己右边；
+        # "∫∫" / "∫∫∫" 是多个 ∫ 并排的盒子，下标要跑到**最后一个** ∫
+        # 底下，否则就叠在中间那几个号身上了。
+        n_int = base[1].count("∫") if "∫" in base[1] else 0
+        if n_int >= 2:
+            one_w = b.w / n_int
+            dx0 = b.w - one_w * 0.55
+        else:
+            dx0 = b.w - 0.05 * size
         if integral and (sup_b or sub_b):
             # 积分上下限：上限抬高、下限压低，两者竖直方向错开，不叠在一起
             x_lim = dx0 + 0.02 * size
