@@ -1,0 +1,27 @@
+(1) 将积分路径 $L$ 分为 $OA$、$AB$、$BO$ 三段：
+
+$\int_{L}(x+y)\,\mathrm{d}s=\int_{OA}x\,\mathrm{d}x+\int_{AB}\sqrt{2}\,\mathrm{d}x+\int_{BO}y\,\mathrm{d}y=1+\sqrt{2}$
+
+(2) 采用参数方程 $x=R\cos\theta$，$y=R\sin\theta$，$\theta\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$：
+
+$\int_{L}(x^2+y^2)^{\frac{1}{2}}\,\mathrm{d}s=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}R\cdot R\,\mathrm{d}\theta=\pi R^2$
+
+(3) 采用参数方程 $x=a\cos t$，$y=b\sin t$，$t\in\left[0,\frac{\pi}{2}\right]$：
+
+$\int_{L}xy\,\mathrm{d}s=\int_{0}^{\frac{\pi}{2}}ab\sin t\cos t\sqrt{a^2\sin^2 t+b^2\cos^2 t}\,\mathrm{d}t=\frac{ab\left(a^2+ab+b^2\right)}{3(a+b)}$
+
+(4) 采用参数方程 $x=\cos\theta$，$y=\sin\theta$，$\theta\in[0,2\pi]$：
+
+$\int_{L}|y|\,\mathrm{d}s=\int_{0}^{2\pi}|\sin\theta|\,\mathrm{d}\theta=4$
+
+(5) 采用参数方程 $x=a\cos t$，$y=a\sin t$，$z=bt$，$t\in[0,2\pi]$：
+
+$\int_{L}\left(x^2+y^2+z^2\right)\mathrm{d}s=\int_{0}^{2\pi}\left(a^2+b^2t^2\right)\sqrt{a^2+b^2}\,\mathrm{d}t=\sqrt{a^2+b^2}\left(2\pi a^2+\frac{8\pi^3b^2}{3}\right)$
+
+(6) 采用参数方程 $x=t$，$y=\frac{2}{3}\sqrt{2t^3}$，$z=\frac{1}{2}t^2$，$t\in[0,1]$：
+
+$\int_{L}xyz\,\mathrm{d}s=\int_{0}^{1}\frac{\sqrt{2}}{3}t^{\frac{9}{2}}(t+1)\,\mathrm{d}t=\frac{16\sqrt{2}}{143}$
+
+(7) 采用参数方程 $x=y=\frac{a}{\sqrt{2}}\sin t$，$z=a\cos t$，$t\in[0,2\pi]$：
+
+$\int_{L}\sqrt{2y^2+z^2}\,\mathrm{d}s=\int_{0}^{2\pi}a\cdot a\,\mathrm{d}t=2\pi a^2$

@@ -1,0 +1,24 @@
+# 默认按文本处理，但别乱转换：本项目是 Windows 主开发，Python 源码用 LF 最稳
+* text=auto eol=lf
+
+# Windows 专用文件保留 CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件，禁止任何换行/编码转换
+*.exe   binary
+*.ico   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.ttf   binary
+*.otf   binary
+*.zip   binary
+*.docx  binary
+
+# 素材占仓库体积的大头，让 GitHub 统计语言时忽略
+assets/** linguist-vendored
+docs/images/** linguist-documentation
+dev/** linguist-documentation
+*.md linguist-documentation

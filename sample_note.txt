@@ -1,0 +1,52 @@
+第一章 极限与导数
+
+一、极限的 $\varepsilon-\delta$ 定义
+
+设函数 $f(x)$ 在点 $x_0$ 的某个去心邻域内有定义，如果存在常数 $A$，使得对任意给定的 $\varepsilon>0$，总存在 $\delta>0$，当 $0<|x-x_0|<\delta$ 时，恒有
+$|f(x)-A|<\varepsilon$
+则称 $A$ 为 $f(x)$ 当 $x \to x_0$ 时的极限，记作 $\lim_{x \to x_0} f(x)=A$。
+
+二、两个重要极限
+
+$\lim_{x \to 0}\frac{\sin x}{x}=1,\qquad \lim_{x \to \infty}\left(1+\frac{1}{x}\right)^{x}=e$
+
+三、导数定义与求导法则
+
+$f'(x_0)=\lim_{\Delta x \to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$
+
+基本求导公式：
+$(x^n)'=nx^{n-1}$，$(\sin x)'=\cos x$，$(\cos x)'=-\sin x$
+$(\tan x)'=\sec^2 x$，$(e^x)'=e^x$，$(\ln x)'=\frac{1}{x}$
+
+四、复合函数求导（链式法则）
+
+若 $y=f(u)$，$u=g(x)$，则 $\frac{dy}{dx}=f'(u)\cdot g'(x)$
+
+例：设 $y=\sin(2x+1)$，求 $y'$。
+解：$y'=\cos(2x+1)\cdot 2=2\cos(2x+1)$
+
+五、积分基本公式
+
+$\int x^n dx = \frac{x^{n+1}}{n+1}+C \quad (n \ne -1)$
+$\int \frac{1}{x} dx = \ln|x|+C$
+$\int e^x dx = e^x + C$
+
+牛顿-莱布尼茨公式：
+$\int_{a}^{b} f(x)dx = F(b)-F(a)$
+
+六、定积分的应用
+
+曲边梯形面积 $S=\int_{a}^{b} f(x)dx$
+旋转体体积 $V=\pi\int_{a}^{b} [f(x)]^{2} dx$
+
+七、一元二次方程与判别式
+
+$x=\frac{-b \pm \sqrt{b^2-4ac}}{2a}$，$\Delta=b^2-4ac$
+
+$\sum_{i=1}^{n} i=\frac{n(n+1)}{2}$，$\sum_{i=1}^{n} i^2=\frac{n(n+1)(2n+1)}{6}$
+
+八、常用三角恒等式
+
+$\sin^2\theta+\cos^2\theta=1$
+$\sin 2\theta = 2\sin\theta\cos\theta$
+$\cos 2\theta = \cos^2\theta-\sin^2\theta$

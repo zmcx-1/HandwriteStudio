@@ -1,0 +1,18 @@
+普通文字直接写，公式两头用美元符号包起来，一行就是一段。
+
+一、单行的公式
+判别式 $\Delta = b^2 - 4ac$，当 $\Delta \ge 0$ 时方程有实根。
+
+二、分数和根号
+$x=\frac{-b \pm \sqrt{b^2-4ac}}{2a}$，还有 $\sqrt{2}$ 和 $\sqrt[3]{8}$。
+
+三、积分和求和
+$\int_{0}^{1} x^2 \,\mathrm{d}x = \frac{1}{3}$
+
+$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$
+
+四、希腊字母和括号
+$\theta \in \left[0, \frac{\pi}{2}\right]$，$\alpha+\beta=\gamma$。
+
+五、函数名
+$\lim_{\Delta x \to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x}$，还有 $\sin^2\theta+\cos^2\theta=1$。
