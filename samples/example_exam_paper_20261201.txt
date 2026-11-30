@@ -1,0 +1,33 @@
+1.（满分15分）
+解：
+(1)
+解：
+由题意得
+$D: a \le x \le b, a \le y \le x$
+则
+$\int_{a}^{b} \int_{a}^{x} f(x,y) dy dx$
+即
+$\int_{a}^{b} \int_{y}^{b} f(x,y) dx dy$
+
+(2)
+解：
+由题意得
+$0 \le x \le \frac{\sqrt{2}}{2}, 0 \le y \le x$
+则
+$\frac{\sqrt{2}}{2} \le x \le 1, 0 \le y \le \sqrt{1-x^{2}}$
+故
+$\int_{0}^{\frac{\sqrt{2}}{2}} \int_{0}^{x} f(x,y) dy dx + \int_{\frac{\sqrt{2}}{2}}^{1} \int_{0}^{\sqrt{1-x^{2}}} f(x,y) dy dx$
+即
+$\int_{0}^{\frac{\sqrt{2}}{2}} \int_{y}^{\sqrt{1-y^{2}}} f(x,y) dx dy$
+
+(3)
+解：
+由题意得
+$0 \le x \le 1, 1-x \le y \le \sqrt{1-x^{2}}$
+则
+$\int_{0}^{1} \int_{1-x}^{\sqrt{1-x^{2}}} f(x,y) dy dx$
+即
+$\int_{0}^{1} \int_{1-y}^{\sqrt{1-y^{2}}} f(x,y) dx dy$
+综上
+累次积分如上
+答：三种情况累次积分如上
