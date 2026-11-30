@@ -31,13 +31,28 @@
 
 ## 安装
 
+### 方式一：下载即用（不需要 Python）
+
+去 [Releases](../../releases/latest) 页面下载：
+
+| 文件 | 说明 |
+|---|---|
+| `HandwriteStudio_Setup.exe` | 安装包，装完有桌面快捷方式（推荐） |
+| `HandwriteStudio.exe` | 免安装单文件，双击即用 |
+
+双击运行即可，**不需要 Python、不需要 LaTeX、不需要联网**。
+
+> 首次运行 Windows 可能提示「未知发布者」，点「更多信息 → 仍要运行」即可
+> （个人项目没有购买代码签名证书）。
+
+### 方式二：从源码运行（需要 Python）
+
 ```bash
 pip install pillow numpy
+python handwrite_gui.py
 ```
 
-需要 Python 3.10+。**不需要 LaTeX、不需要联网**，公式排版是纯 Python 算的。
-
-或者直接下载 Release 里的 `HandwriteStudio.exe`，双击即用（不依赖 Python）。
+需要 Python 3.10+。公式排版是纯 Python 算的，不调 LaTeX。
 
 ---
 
