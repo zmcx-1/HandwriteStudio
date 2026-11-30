@@ -9,7 +9,7 @@
 ```
 主题[主题]高考数学答卷纯文本喂手写模拟器。直出勿解释，公式$..$一行一段。
 首行「[题号].（满分X分）」；每题「解：」起行；过程一行一步：由题意得/则/故/即/综上；公式独占行；结尾「答：[结论]」≤15字；题间空行。
-只用\frac \sqrt ^{} _{} \int \sum \lim \left( \right) \to \Delta \alpha \theta \pi \le \ge \ne \cdot \in \sin \cos \tan
+只用\frac \sqrt ^{} _{} \int \iint \iiint \sum \lim \left( \right) \to \Delta \alpha \theta \pi \le \ge \ne \cdot \in \sin \cos \tan \setminus \varnothing \Leftrightarrow \cong \mapsto \lfloor \rfloor \lceil \rceil \uparrow \downarrow
 禁\begin \matrix \text \color、表格、图片、ABCD选项、解释
 共[题数]题，由易到难。不写「注意」「易错点」。
 ```

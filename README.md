@@ -120,7 +120,7 @@ $\int_{a}^{b} f(x)dx = F(b)-F(a)$，其中 $F'(x)=f(x)$。
 | 上下标 | `x_0` `x^{n-1}` `a_{ij}` |
 | 分数 | `\frac{a}{b}` `\dfrac` `\tfrac` |
 | 根号 | `\sqrt{x}` `\sqrt[3]{8}` `\sqrt 2`（免花括号） |
-| 大算子 | `\sum_{i=1}^{n}` `\prod` `\int_a^b` `\iint` `\oint` `\bigcup` |
+| 大算子 | `\sum_{i=1}^{n}` `\prod` `\int_a^b` `\iint` `\iiint` `\oint` `\bigcup` |
 | 函数名 | `\lim` `\sin` `\cos` `\ln` `\log` `\max` `\min` `\det` |
 | 伸缩括号 | `\left( ... \right)` `\left[ ... \right]` |
 | 希腊字母 | `\alpha` `\beta` `\theta` `\Delta` `\pi` … |
