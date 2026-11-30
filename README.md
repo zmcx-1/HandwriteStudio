@@ -91,6 +91,11 @@ $f'(x_0)=\lim_{\Delta x \to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$
 $\int_{a}^{b} f(x)dx = F(b)-F(a)$，其中 $F'(x)=f(x)$。
 ```
 
+> 💡 **不会写内容？** 把 [`docs/prompt_exam_paper.txt`](docs/prompt_exam_paper.txt)
+> 复制给任意 AI（DeepSeek / 豆包 / Kimi / 通义…），换个主题就能生成一整份
+> 符合本程序公式语法的稿子，包括高考答卷风格。
+> 效果参考 [`samples/example_exam_paper_20261201.txt`](samples/example_exam_paper_20261201.txt)。
+
 ---
 
 ## 支持的公式写法
